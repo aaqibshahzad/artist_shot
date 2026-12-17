@@ -1,0 +1,107 @@
+@baseUrl = http://localhost:8080
+
+### List users (200)
+GET {{baseUrl}}/users
+
+### Get one user (200)
+GET {{baseUrl}}/users/1
+
+### Get user that doesn't exist (404)
+GET {{baseUrl}}/users/99999
+
+### Create user (201)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "first_name": "John",
+  "last_name": "Doe",
+  "email": "john.doe@example.com",
+  "gender": "male",
+  "telephone": "+44 7700 900123",
+  "age": 28
+}
+
+### Create user without telephone - it is optional (201)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "first_name": "Emily",
+  "last_name": "Clarke",
+  "email": "emily.clarke@example.org",
+  "gender": "female",
+  "age": 34
+}
+
+### Create invalid user (422)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "first_name": "",
+  "email": "not-an-email",
+  "gender": "unknown",
+  "age": 28
+}
+
+### Create user with an email that already exists (422)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "first_name": "Johnny",
+  "last_name": "Doe",
+  "email": "john.doe@example.com",
+  "gender": "male",
+  "age": 40
+}
+
+### Update user (200)
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "first_name": "Oliver",
+  "last_name": "Bennett",
+  "email": "oliver.bennett@example.net",
+  "gender": "male",
+  "telephone": "+44 7700 900456",
+  "age": 29
+}
+
+### Update user with missing fields - PUT needs the full record (422)
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "age": 30
+}
+
+### Update user that doesn't exist (404)
+PUT {{baseUrl}}/users/99999
+Content-Type: application/json
+
+{
+  "first_name": "Ghost",
+  "last_name": "User",
+  "email": "ghost.user@example.com",
+  "gender": "other",
+  "age": 50
+}
+
+### Delete user (204)
+DELETE {{baseUrl}}/users/1
+
+### Delete the same user again - already deleted (404)
+DELETE {{baseUrl}}/users/1
+
+### CORS preflight from the React app (204 + Access-Control-Allow-Origin)
+OPTIONS {{baseUrl}}/users
+Origin: http://localhost:3000
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: Content-Type
+
+### CORS on a normal request (200 + Access-Control-Allow-Origin header)
+GET {{baseUrl}}/users
+Origin: http://localhost:3000

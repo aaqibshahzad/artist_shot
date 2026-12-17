@@ -1,0 +1,18 @@
+# Root-level ignores only.
+# backend/.gitignore and frontend/.gitignore handle each app's own files
+# (vendor/, node_modules/, .env, build output, ...).
+
+# Test brief (submitted separately, not part of the code)
+*.docx
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.idea/
+*.swp
+
+# Browser test artifacts
+.playwright-mcp/
