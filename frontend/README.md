@@ -6,6 +6,9 @@ The React app for managing users. It calls the CodeIgniter REST API in [`../back
 
 ## Setup
 
+Requires Node.js 22.12+.
+
+
 ```bash
 cd frontend
 npm install
@@ -30,6 +33,8 @@ Open http://localhost:3000. The backend must be running (`php spark serve` in `b
 |---|---|
 | `npm run dev` | Start the development server |
 | `npm run build` / `npm start` | Production build / serve it |
+| `npm test` | Unit tests (Vitest), run once |
+| `npm run test:watch` | Unit tests in watch mode |
 | `npm run lint` | ESLint |
 | `npx tsc --noEmit` | TypeScript type check |
 
@@ -53,7 +58,8 @@ src/
 ├── lib/
 │   ├── api.ts                # fetch wrapper + usersApi (list/get/create/update/remove) + ApiError
 │   ├── userForm.ts           # client validation and form ↔ API conversion
-│   └── phone.ts              # telephone input mask (formatting + cursor position)
+│   ├── phone.ts              # telephone input mask (formatting + cursor position)
+│   └── *.test.ts             # Vitest unit tests for the two modules above
 ├── hooks/useUsers.ts         # list state: loading, error, reload, create/update/delete
 └── components/
     ├── UserManager.tsx       # the screen: header, list, dialogs, success messages
@@ -79,3 +85,5 @@ src/
   `aria-describedby`, the first invalid field gets focus, and modals use the native `<dialog>` element
   (focus trap and Esc key built in).
 - **Tailwind CSS** for styling, with no UI component library, to keep dependencies small.
+- **Unit tests for pure logic.** `lib/userForm.ts` and `lib/phone.ts` have no React in them, so they are tested
+  directly with Vitest (validation rules, form ↔ API conversion, country codes, the 15-digit limit, cursor position).
