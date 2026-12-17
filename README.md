@@ -27,7 +27,7 @@ artist_shot/
 | PHP | 8.2+ with `intl`, `mbstring`, `json`, `mysqli`, `curl` (and `sqlite3` for the tests) |
 | Composer | 2.x |
 | MySQL / MariaDB | MySQL 5.7+ or MariaDB 10.3+ |
-| Node.js | 20.9+ (with npm) |
+| Node.js | 22.12+ (with npm) |
 
 ---
 
@@ -110,8 +110,9 @@ The request/response formats, validation rules and error examples are in [`backe
 cd backend
 vendor/bin/phpunit
 
-# Frontend: type check and lint
+# Frontend: unit tests (Vitest), type check and lint
 cd frontend
+npm test
 npx tsc --noEmit
 npm run lint
 ```
